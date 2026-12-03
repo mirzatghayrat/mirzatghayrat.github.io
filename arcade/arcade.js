@@ -108,7 +108,12 @@ function openDet(id) {
   const p = P[id], s = SHOTS[id] || []; let li = 0;
   $('#dk').innerHTML = `<i>${esc(short(p.stage))}</i><span>${esc(p.cat)}</span><span>${esc(p.platform)}</span>`;
   $('#dn').innerHTML = p.name.split(' ').map((w) => `<span class="w">${w.split('').map((ch) => `<span style="transition-delay:${li++ * 28}ms">${esc(ch)}</span>`).join('')}</span>`).join(' ');
-  $('#dl').textContent = p.line; $('#dm').textContent = p.stage;
+  $('#dl').textContent = p.line;
+  // what it is for, the figures behind it (verified and dated), what it is made of
+  $('#dg').textContent = p.goal || '';
+  $('#df').innerHTML = (p.facts || []).map((f) => `<div><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join('');
+  $('#dm').textContent = p.facts && p.facts.length && p.asOf ? `Figures as of ${new Date(p.asOf + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : '';
+  $('#ds').innerHTML = (p.stack || []).map((s) => `<span>${esc(s)}</span>`).join('');
   $('#da').innerHTML = `<a class="chip hot" href="${pageOf(p)}" target="_blank" rel="noopener">${p.links.store ? 'App Store ↗' : id === 'arslan' ? 'GitHub ↗' : 'Project page ↗'}</a>${p.links.store || id === 'arslan' ? `<a class="chip" href="/projects/${id}/">Project page ↗</a>` : ''}`;
   const show = (i) => { dev.innerHTML = s.length ? `<img class="${WIDE(id) ? 'w' : ''}" src="${shot(id, s[i])}" alt="${esc(p.name)} screenshot">` : `<div class="ph">${icon(p) ? `<img src="${icon(p)}" alt="">` : esc(p.name[0])}</div>`; $$('#dt button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); };
   $('#dt').innerHTML = s.length > 1 ? s.map((n, i) => `<button type="button" aria-label="Screenshot ${i + 1}"><img src="${shot(id, n)}" alt=""></button>`).join('') : '';
